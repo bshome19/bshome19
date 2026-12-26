@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="t d">
+  <title id="t">Bishweshwar Shome, senior software engineer working in Go and distributed systems</title>
+  <desc id="d">Animation of the RateShield rate limiter: requests are checked against Redis; when Redis goes down, the limiter switches to memory, then switches back when Redis recovers.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 16px }
+    .box { fill: #11161d; stroke: #3b4655; stroke-width: 1.5 }
+    .wire { fill: none; stroke: #2a3340; stroke-width: 2 }
+    .up, .down, .back, .redis-ok, .redis-bad, .mem-on { animation: 14s linear infinite }
+    .down, .back, .redis-bad, .mem-on { opacity: 0 }
+    .up { animation-name: up }
+    .down, .redis-bad, .mem-on { animation-name: down }
+    .back { animation-name: back }
+    .redis-ok { animation-name: ok }
+    @keyframes up { 0%, 41% { opacity: 1 } 43%, 98% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes down { 0%, 41% { opacity: 0 } 43%, 76% { opacity: 1 } 78%, 100% { opacity: 0 } }
+    @keyframes back { 0%, 76% { opacity: 0 } 78%, 98% { opacity: 1 } 100% { opacity: 0 } }
+    @keyframes ok { 0%, 41% { opacity: 1 } 43%, 76% { opacity: 0 } 78%, 100% { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) {
+      .up, .down, .back, .redis-ok, .redis-bad, .mem-on { animation: none }
+      .dots { display: none }
+    }
+  </style>
+  <rect x="1" y="1" width="878" height="338" rx="14" fill="#0a0c10" stroke="#2a3340"/>
+
+  <text class="sans" x="40" y="72" font-size="42" font-weight="700" fill="#f0f4f8" letter-spacing="-0.8">Bishweshwar Shome</text>
+  <text class="sans" x="40" y="106" font-size="20" fill="#9fb0c3">Senior software engineer. Go and distributed systems.</text>
+
+  <path class="wire" d="M170 230H340"/>
+  <path class="wire" d="M500 230C590 230 590 185 680 185"/>
+  <path class="wire" d="M500 230C590 230 590 275 680 275"/>
+  <path class="wire" d="M420 256V296"/>
+
+  <g class="dots">
+    <g>
+      <circle r="4.5" fill="#38bdf8"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite" path="M170 230H340"/></circle>
+      <circle r="4.5" fill="#38bdf8"><animateMotion dur="2.4s" begin="-0.60s" repeatCount="indefinite" path="M170 230H340"/></circle>
+      <circle r="4.5" fill="#38bdf8"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite" path="M170 230H340"/></circle>
+      <circle r="4.5" fill="#38bdf8"><animateMotion dur="2.4s" begin="-1.80s" repeatCount="indefinite" path="M170 230H340"/></circle>
+      <circle r="4.5" fill="#fbbf24"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite" path="M420 256V296"/></circle>
+    </g>
+    <g class="redis-ok">
+      <circle r="4.5" fill="#34d399"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite" path="M500 230C590 230 590 185 680 185"/></circle>
+      <circle r="4.5" fill="#34d399"><animateMotion dur="2.4s" begin="-0.80s" repeatCount="indefinite" path="M500 230C590 230 590 185 680 185"/></circle>
+      <circle r="4.5" fill="#34d399"><animateMotion dur="2.4s" begin="-1.60s" repeatCount="indefinite" path="M500 230C590 230 590 185 680 185"/></circle>
+    </g>
+    <g class="mem-on">
+      <circle r="4.5" fill="#34d399"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite" path="M500 230C590 230 590 275 680 275"/></circle>
+      <circle r="4.5" fill="#34d399"><animateMotion dur="2.4s" begin="-0.80s" repeatCount="indefinite" path="M500 230C590 230 590 275 680 275"/></circle>
+      <circle r="4.5" fill="#34d399"><animateMotion dur="2.4s" begin="-1.60s" repeatCount="indefinite" path="M500 230C590 230 590 275 680 275"/></circle>
+    </g>
+  </g>
+
+  <g class="mono" fill="#dbe4ee" text-anchor="middle">
+    <rect class="box" x="40" y="204" width="130" height="52" rx="8"/><text x="105" y="235">requests</text>
+    <rect class="box" x="340" y="204" width="160" height="52" rx="8" style="stroke:#38bdf8"/><text x="420" y="235">rateshield</text>
+    <rect class="box" x="680" y="159" width="160" height="52" rx="8"/>
+    <rect class="redis-ok" x="680" y="159" width="160" height="52" rx="8" fill="none" stroke="#34d399" stroke-width="1.5"/>
+    <rect class="redis-bad" x="680" y="159" width="160" height="52" rx="8" fill="#1d1114" stroke="#f87171" stroke-width="1.5"/>
+    <text class="redis-ok" x="760" y="190">redis</text>
+    <text class="redis-bad" x="760" y="190" fill="#f87171">redis down</text>
+    <rect class="box" x="680" y="249" width="160" height="52" rx="8"/>
+    <rect class="mem-on" x="680" y="249" width="160" height="52" rx="8" fill="none" stroke="#34d399" stroke-width="1.5"/>
+    <text x="760" y="280">memory</text>
+    <text x="420" y="316" fill="#fbbf24">429</text>
+  </g>
+  <g class="mono">
+    <text class="up" x="40" y="168" fill="#34d399">Limits shared through Redis</text>
+    <text class="down" x="40" y="168" fill="#f87171">Redis is down, limiting from memory</text>
+    <text class="back" x="40" y="168" fill="#34d399">Redis is back, limits shared again</text>
+  </g>
+</svg>
