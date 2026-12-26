@@ -19,13 +19,9 @@ I'm a backend engineer in Bengaluru, India, with 7+ years of experience, mostly 
 go get github.com/bshome19/rateshield
 ```
 
-## More projects
+## My website
 
-| Project | What it is | Built with |
-| :--- | :--- | :--- |
-| [bishweshwar.com](https://github.com/bshome19/bishweshwar-com) | My site, with a free [system design course](https://www.bishweshwar.com/learn/) and [interactive simulators](https://www.bishweshwar.com/learn/playground/) for caching, consistent hashing, rate limiting and more | Astro, TypeScript |
-| [invaders](https://github.com/bshome19/invaders) | Space Invaders in the terminal, with sound, written while learning Rust | Rust |
-| [programming-languages-with-db](https://github.com/bshome19/programming-languages-with-db) | A small REST API with separate handler and repository layers | Go, Fiber, GORM |
+[bishweshwar.com](https://www.bishweshwar.com) has a free [system design course](https://www.bishweshwar.com/learn/) and [interactive simulators](https://www.bishweshwar.com/learn/playground/) for caching, consistent hashing, rate limiting and more. It's built with Astro and TypeScript, and the [source is on GitHub](https://github.com/bshome19/bishweshwar-com).
 
 ## Writing
 
